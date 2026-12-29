@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join us on Oh My Dawg!</title><meta name="robots" content="noindex">
+<meta property="og:title" content="You and your dog are invited!"><meta property="og:description" content="Good dogs. Great company. Join on Oh My Dawg!"><meta property="og:image" content="https://paranoidandyroid-stack.github.io/dawg/preview.jpg">
+<link rel="icon" href="icon.png">
+<style>
+body{margin:0;background:#02231D;color:#FBEFD9;font:18px/1.5 system-ui,Roboto,sans-serif}main{max-width:480px;margin:0 auto}
+img.h{display:block;width:100%}.p{padding:8px 22px 40px}h1{font-size:28px;line-height:1.2;margin:14px 0 8px}h2{font-size:20px;margin:0 0 6px}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:20px;border-radius:40px;padding:16px;margin:12px 0}
+.y{background:#FDB00B;color:#04241E}.l{border:2px solid #4F776F;color:#FBEFD9}
+.c{background:#0B3A34;border:1px solid #1F544C;border-radius:18px;padding:16px 18px;margin:18px 0}ol{padding-left:22px;margin:8px 0}li{margin:6px 0}.m{color:#CBD9D1;font-size:15px}[hidden]{display:none!important}
+</style></head><body><main>
+<img class="h" src="hero.webp" alt="My doggy friends. Good dogs. Great company.">
+<div class="p">
+<h1 id="t">You and your dog are invited!</h1>
+<div id="android">
+<p>Oh My Dawg! is for sharing walks, photos and a bit of chat with your doggy friends.</p>
+<div class="c"><h2>Already got the app?</h2><a class="b y" id="open" href="#">Open Oh My Dawg!</a></div>
+<div class="c"><h2>Not got it yet?</h2>
+<ol><li>Tap <b>Get the app</b> and let it download.</li><li>Open the download and tap <b>Install</b>. Your phone may ask you to allow it first, because this is a test version that isn't in the Play Store yet.</li><li><b>Come back to this page</b> and tap <b>Open Oh My Dawg!</b> to join your friend.</li></ol>
+<a class="b l" id="get" href="#">Get the app</a></div>
+<p class="m" id="code" hidden>If it asks for a code, yours is <b id="cc"></b></p>
+</div>
+<div id="other" hidden class="c"><h2 id="oh"></h2><p id="op"></p></div>
+<p class="m">Only install this if you know the person who invited you.</p>
+</div></main>
+<script>
+var APK='https://expo.dev/artifacts/eas/eoO9kXO9dloJwTkLJ9rAG1vHzRIwQHrmkPOsc4EKl1M.apk';
+var m=/^#([0-9A-Fa-f]{8})$/.exec(location.hash),code=m?m[1].toUpperCase():'';
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+var $=function(i){return document.getElementById(i)};
+$('get').href=APK;
+$('open').href=code?'intent://join/'+code+'#Intent;scheme=ohmydawg;package=app.ohmydog.walkers;end':'intent://home#Intent;scheme=ohmydawg;package=app.ohmydog.walkers;end';
+if(code){$('code').hidden=false;$('cc').textContent=code}else $('t').textContent='Oh My Dawg!';
+if(!and){$('android').hidden=true;$('other').hidden=false;
+$('oh').textContent=ios?'iPhone version coming':'Open this on your phone';
+$('op').textContent=ios?"Oh My Dawg! is only on Android phones for now. We're working on one for iPhone.":'Oh My Dawg! is a phone app. Open this link on an Android phone to join.'}
+</script></body></html>
