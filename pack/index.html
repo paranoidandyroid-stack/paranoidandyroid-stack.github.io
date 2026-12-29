@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a trusted Pack</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Will you be in my Pack?"><meta property="og:description" content="Pack lets people you trust call on you if they ever need help."><meta property="og:image" content="https://paranoidandyroid-stack.github.io/pack/preview.jpg">
+<link rel="icon" href="icon.png">
+<style>
+body{margin:0;background:#000;color:#F3F1EC;font:18px/1.5 system-ui,Roboto,sans-serif}main{max-width:480px;margin:0 auto;padding:24px 22px 40px}
+img.h{display:block;width:170px;margin:0 auto}h1{font-size:27px;line-height:1.25;margin:16px 0 8px;text-align:center}h2{font-size:20px;margin:0 0 6px}p.i{text-align:center;color:#C9CACE}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:19px;border-radius:14px;padding:16px;margin:12px 0}
+.y{background:#F0B745;color:#1A1204}.l{border:2px solid #7F828A;color:#F3F1EC}
+.c{background:#141518;border-radius:16px;padding:16px 18px;margin:18px 0}ol{padding-left:22px;margin:8px 0}li{margin:6px 0}.m{color:#A9ABB1;font-size:15px}[hidden]{display:none!important}
+</style></head><body><main>
+<img class="h" src="head.webp" alt="Pack">
+<h1 id="t">Someone would like you in their trusted Pack</h1>
+<p class="i">If they ever need help, they can call on you with one tap. You can say yes or no.</p>
+<div id="android">
+<div class="c"><h2>Already got Pack?</h2><a class="b y" id="open" href="#">Open Pack</a></div>
+<div class="c"><h2>Not got it yet?</h2>
+<p class="m">Pack is still being tested, so new people can't sign up on their own yet. The person who invited you will help you sign in.</p>
+<ol><li>Tap <b>Get the app</b> and let it download.</li><li>Open the download and tap <b>Install</b>. Your phone may ask you to allow it first, because this test version isn't in the Play Store.</li><li><b>Come back to this page</b> and tap <b>Open Pack</b>.</li></ol>
+<a class="b l" id="get" href="#">Get the app</a></div>
+</div>
+<div id="other" hidden class="c"><h2 id="oh"></h2><p id="op"></p></div>
+<p class="m">Only go ahead if you know the person who invited you. In an emergency, always call 999.</p>
+</main>
+<script>
+var APK='https://expo.dev/artifacts/eas/d-FCl-_WNNIv1MFrKJGyExT4Fl11Phvw7Ctp9yF5KOE.apk';
+var m=/^#([0-9A-Fa-f]{12})$/.exec(location.hash),code=m?m[1].toUpperCase():'';
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+var $=function(i){return document.getElementById(i)};
+$('get').href=APK;
+$('open').href=(code?'intent://join/'+code:'intent://home')+'#Intent;scheme=packsafety;package=app.thepride.safety;end';
+if(!code)$('t').textContent='Pack';
+if(!and){$('android').hidden=true;$('other').hidden=false;
+$('oh').textContent=ios?'iPhone version to come':'Open this on your phone';
+$('op').textContent=ios?'Pack is only on Android phones for now.':'Pack is a phone app. Open this link on an Android phone.'}
+</script></body></html>
